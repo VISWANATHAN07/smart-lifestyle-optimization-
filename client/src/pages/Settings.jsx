@@ -5,7 +5,7 @@ const Settings = () => {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-400 to-gray-200 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-1">
                 Settings
             </h1>
 

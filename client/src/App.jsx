@@ -8,6 +8,11 @@ import Activities from './pages/Activities';
 import Goals from './pages/Goals';
 import Settings from './pages/Settings';
 import Dashboard from './pages/Dashboard';
+import Sleep from './pages/Sleep';
+import Nutrition from './pages/Nutrition';
+import Health from './pages/Health';
+import Profile from './pages/Profile';
+import Steps from './pages/Steps';
 
 function App() {
   return (
@@ -16,35 +21,19 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/" element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/activities" element={
-            <ProtectedRoute>
-              <Layout>
-                <Activities />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/goals" element={
-            <ProtectedRoute>
-              <Layout>
-                <Goals />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/settings" element={
-            <ProtectedRoute>
-              <Layout>
-                <Settings />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="*" element={<Navigate to="/" replace />} />
+
+          <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/activities" element={<Activities />} />
+            <Route path="/goals" element={<Goals />} />
+            <Route path="/sleep" element={<Sleep />} />
+            <Route path="/nutrition" element={<Nutrition />} />
+            <Route path="/health" element={<Health />} />
+            <Route path="/steps" element={<Steps />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
         </Routes>
       </AuthProvider>
     </Router>

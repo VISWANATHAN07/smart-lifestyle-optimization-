@@ -56,6 +56,28 @@ router.post('/', auth, async (req, res) => {
     }
 });
 
+// Update activity
+router.put('/:id', auth, async (req, res) => {
+    try {
+        const activity = await Activity.findById(req.params.id);
+        if (!activity) return res.status(404).json({ message: 'Activity not found' });
+
+        if (activity.user.toString() !== req.user.id) {
+            return res.status(401).json({ message: 'User not authorized' });
+        }
+
+        const updatedActivity = await Activity.findByIdAndUpdate(
+            req.params.id,
+            { $set: req.body },
+            { new: true }
+        );
+
+        res.json(updatedActivity);
+    } catch (err) {
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
 // Delete activity
 router.delete('/:id', auth, async (req, res) => {
     try {

@@ -26,6 +26,26 @@ const UserSchema = new mongoose.Schema({
     lastActivityDate: {
         type: Date,
     },
+    age: {
+        type: Number,
+        required: true,
+    },
+    weight: {
+        type: Number,
+        required: true,
+    },
+    height: {
+        type: Number,
+        required: true,
+    },
+    gender: {
+        type: String,
+        enum: ['Male', 'Female', 'Other'],
+    },
+    location: {
+        type: String,
+        required: true,
+    },
     // Future fields: profile settings, etc.
 });
 

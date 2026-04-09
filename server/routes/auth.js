@@ -8,7 +8,7 @@ const router = express.Router();
 // Register
 router.post('/register', async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password, age, weight, height, location, gender } = req.body;
 
         // Check if user exists
         const existingUser = await User.findOne({ email });
@@ -23,6 +23,11 @@ router.post('/register', async (req, res) => {
             username,
             email,
             password: hashedPassword,
+            age,
+            weight,
+            height,
+            location,
+            gender
         });
 
         await newUser.save();

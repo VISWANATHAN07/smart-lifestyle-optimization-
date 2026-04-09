@@ -1,56 +1,76 @@
-import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Activity, Target, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Activity, Moon, Utensils, Heart, User, LogOut, Footprints } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import clsx from 'clsx';
 
 const Sidebar = () => {
     const { logout } = useAuth();
-    const location = useLocation();
+    const navigate = useNavigate();
 
-    const links = [
-        { name: 'Dashboard', path: '/', icon: LayoutDashboard },
-        { name: 'Activities', path: '/activities', icon: Activity },
-        { name: 'Goals', path: '/goals', icon: Target },
-        { name: 'Settings', path: '/settings', icon: Settings },
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
+    const navItems = [
+        { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
+        { icon: Activity, label: 'Activity', path: '/activities' },
+        { icon: Moon, label: 'Sleep', path: '/sleep' },
+        { icon: Utensils, label: 'Nutrition', path: '/nutrition' },
+        { icon: Heart, label: 'Health', path: '/health' },
+        { icon: Footprints, label: 'Steps', path: '/steps' },
     ];
 
     return (
-        <div className="h-screen w-64 glass border-r-0 flex flex-col">
-            <div className="p-6">
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
-                    LifeEngine
+        <div className="bg-[#16161A] w-[260px] h-full py-8 flex flex-col text-white border-r border-[#ffffff0a]">
+            {/* Logo */}
+            <div className="flex items-center gap-3 mb-10 px-6 mt-4">
+                <div className="relative w-8 h-8 flex items-center justify-center">
+                    <div className="absolute top-0 right-0 w-4 h-4 bg-[#FF7A00] rounded-tr-lg rounded-bl-sm"></div>
+                    <div className="absolute bottom-0 left-0 w-4 h-4 bg-white rounded-bl-lg rounded-tr-sm"></div>
+                    <div className="absolute top-0 left-0 w-3 h-3 bg-white rounded-tl-lg"></div>
+                </div>
+                <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-[#FF7A00] to-[#FF2A5F] bg-clip-text text-transparent">
+                    Lifestyle
                 </h1>
             </div>
 
-            <nav className="flex-1 px-4 space-y-2">
-                {links.map((link) => {
-                    const Icon = link.icon;
-                    const isActive = location.pathname === link.path;
-                    return (
-                        <Link
-                            key={link.path}
-                            to={link.path}
-                            className={clsx(
-                                'flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200',
-                                isActive
-                                    ? 'bg-primary/10 text-primary shadow-lg shadow-primary/5'
-                                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-                            )}
-                        >
-                            <Icon size={20} />
-                            <span className="font-medium">{link.name}</span>
-                        </Link>
-                    );
-                })}
+            {/* Navigation */}
+            <nav className="flex-1 space-y-1 pr-4">
+                {navItems.map((item) => (
+                    <NavLink
+                        key={item.label}
+                        to={item.path}
+                        className={({ isActive }) =>
+                            `flex items-center gap-4 px-6 py-3.5 rounded-r-xl transition-all border-l-[3px] ${isActive
+                                ? 'bg-gradient-to-r from-[#FF7A00]/15 to-transparent border-[#FF7A00] text-[#FF7A00] font-semibold'
+                                : 'border-transparent text-gray-400 hover:text-white hover:bg-white/5'
+                            }`
+                        }
+                    >
+                        <item.icon size={20} strokeWidth={2} />
+                        <span className="text-[14px]">{item.label}</span>
+                    </NavLink>
+                ))}
             </nav>
 
-            <div className="p-4 border-t border-border">
-                <button
-                    onClick={logout}
-                    className="flex items-center space-x-3 px-4 py-3 w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl transition-colors"
+            {/* Profile & Logout Section */}
+            <div className="mt-auto flex flex-col space-y-1 px-4">
+                <NavLink 
+                    to="/profile"
+                    className={({ isActive }) => 
+                        `flex items-center gap-4 px-3 py-3 rounded-xl transition-colors ${isActive ? 'text-[#FF7A00] font-semibold' : 'text-gray-400 hover:text-white hover:bg-white/5'}`
+                    }
                 >
-                    <LogOut size={20} />
-                    <span className="font-medium">Logout</span>
+                    <User size={20} strokeWidth={2} />
+                    <span className="text-[14px]">Profile</span>
+                </NavLink>
+                
+                <button 
+                    onClick={handleLogout}
+                    className="flex items-center gap-4 px-3 py-3 rounded-xl transition-colors text-gray-400 hover:text-[#FF2A5F] hover:bg-white/5 w-full text-left"
+                >
+                    <LogOut size={20} strokeWidth={2} />
+                    <span className="text-[14px]">Logout</span>
                 </button>
             </div>
         </div>

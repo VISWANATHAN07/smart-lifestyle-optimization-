@@ -17,6 +17,9 @@ const ActivitySchema = new mongoose.Schema({
     calories: {
         type: Number,
     },
+    steps: {
+        type: Number,
+    },
     date: {
         type: Date,
         default: Date.now,

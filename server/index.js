@@ -3,6 +3,13 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
+import activityRoutes from './routes/activities.js';
+import goalRoutes from './routes/goals.js';
+import userRoutes from './routes/user.js';
+import dashboardRoutes from './routes/dashboard.js';
+import sleepRoutes from './routes/sleep.js';
+import nutritionRoutes from './routes/nutrition.js';
+import healthRoutes from './routes/health.js';
 
 dotenv.config();
 
@@ -20,9 +27,13 @@ mongoose.connect(process.env.MONGO_URI)
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/activities', (await import('./routes/activities.js')).default);
-app.use('/api/goals', (await import('./routes/goals.js')).default);
-app.use('/api/user', (await import('./routes/user.js')).default);
+app.use('/api/activities', activityRoutes);
+app.use('/api/goals', goalRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/sleep', sleepRoutes);
+app.use('/api/nutrition', nutritionRoutes);
+app.use('/api/health', healthRoutes);
 
 // Base route
 app.get('/', (req, res) => {
